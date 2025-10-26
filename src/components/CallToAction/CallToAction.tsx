@@ -11,7 +11,7 @@ const StyledCallToActionWrapper = styled.div`
 `;
 
 const getUsageMessage = (percentUsed: number) => {
-    if (percentUsed >= 0.9) {
+    if (percentUsed >= 90) {
         return "You are almost out of capacity!";
     }
 

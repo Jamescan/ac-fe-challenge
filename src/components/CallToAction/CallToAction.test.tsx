@@ -8,7 +8,7 @@ const locale = "en-US";
 const getProps = (overrides = {}) => ({
     locale,
     nextTierLimit: 2500,
-    percentUsed: 0.81,
+    percentUsed: 81,
     ...overrides,
 });
 
@@ -32,7 +32,7 @@ describe("CallToAction", () => {
         const ctaMessage = () => screen.getByTestId("cta-message");
         const { rerender } = render(
             <Provider store={store}>
-                <CallToAction {...getProps({ percentUsed: 0.81 })} />
+                <CallToAction {...getProps({ percentUsed: 81 })} />
             </Provider>
         );
 
@@ -40,7 +40,7 @@ describe("CallToAction", () => {
 
         rerender(
             <Provider store={store}>
-                <CallToAction {...getProps({ percentUsed: 0.9 })} />
+                <CallToAction {...getProps({ percentUsed: 90 })} />
             </Provider>
         );
 

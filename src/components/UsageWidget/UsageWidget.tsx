@@ -73,7 +73,7 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
     const maxDisplay = formatter.format(max);
 
     const hasMeterData = Number.isFinite(current) && Number.isFinite(max);
-    const shouldShowCallToAction = percentUsed >= 0.8;
+    const shouldShowCallToAction = percentUsed >= 80;
 
     return (
         <StyledUsageWidgetWrapper>
