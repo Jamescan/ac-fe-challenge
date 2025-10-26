@@ -115,7 +115,7 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
                     </StyledUsageContainer>
                     {hasMeterData && (
                         <StyledMeter
-                            high={max * 0.9}
+                            high={max * 0.9 - 1}
                             low={max * 0.7}
                             max={max}
                             value={current}
