@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { CallToAction } from "./CallToAction";
-import { WIDGET_TYPES } from "../../constants/usageWidgets";
 import { Provider } from "react-redux";
 import { fetchAccountDataSuccess, store } from "../../store";
 
@@ -8,8 +7,8 @@ const locale = "en-US";
 
 const getProps = (overrides = {}) => ({
     locale,
+    nextTierLimit: 2500,
     percentUsed: 0.81,
-    widgetType: WIDGET_TYPES.CONTACTS,
     ...overrides,
 });
 

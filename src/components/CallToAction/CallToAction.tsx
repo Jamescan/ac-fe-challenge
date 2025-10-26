@@ -1,6 +1,5 @@
 import { useSelector } from "react-redux";
 import styled from "styled-components";
-import { WIDGET_TYPES, WidgetType } from "../../constants/usageWidgets";
 import { RootState } from "../../store";
 
 const StyledCallToActionWrapper = styled.div`
@@ -21,23 +20,18 @@ const getUsageMessage = (percentUsed: number) => {
 
 interface CallToActionProps {
     locale: string;
+    nextTierLimit: number;
     percentUsed: number;
-    widgetType: WidgetType;
 }
 
-// TODO: This component isn't very reusable, it depends on widgetType. Should just accept a nextTierLimit prop.
 export const CallToAction: React.FC<CallToActionProps> = ({
     locale,
+    nextTierLimit,
     percentUsed,
-    widgetType,
 }) => {
     const accountData = useSelector((state: RootState) => state.accountData);
     const currentTierName = accountData.planName;
     const isUpgradeable = accountData.upgradeable;
-    const nextTierLimit =
-        widgetType === WIDGET_TYPES.CONTACTS
-            ? accountData.nextTier.contactLimit
-            : accountData.nextTier.emailSendLimit;
     const nextTierName = accountData.nextTier.name;
 
     const formatter = new Intl.NumberFormat(locale);

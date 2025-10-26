@@ -1,10 +1,6 @@
 import styled from "styled-components";
 import { ThreeDotLoader } from "../ThreeDotLoader/ThreeDotLoader";
-import {
-    METRIC_TYPES,
-    MetricType,
-    WidgetType,
-} from "../../constants/usageWidgets";
+import { METRIC_TYPES, MetricType } from "../../constants/usageWidgets";
 import { CallToAction } from "../CallToAction/CallToAction";
 
 const StyledUsageWidgetWrapper = styled.div`
@@ -55,10 +51,10 @@ interface UsageWidgetProps {
     locale: string;
     max: number;
     metricType: MetricType;
+    nextTierLimit: number;
     percentUsed: number;
     resetDate?: string;
     title: string;
-    type: WidgetType;
 }
 
 export const UsageWidget: React.FC<UsageWidgetProps> = ({
@@ -67,10 +63,10 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
     locale,
     max,
     metricType,
+    nextTierLimit,
     percentUsed,
     resetDate,
     title,
-    type,
 }) => {
     const formatter = new Intl.NumberFormat(locale);
     const currentDisplay = formatter.format(current);
@@ -129,8 +125,8 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
                     {shouldShowCallToAction && (
                         <CallToAction
                             locale={locale}
+                            nextTierLimit={nextTierLimit}
                             percentUsed={percentUsed}
-                            widgetType={type}
                         />
                     )}
                 </>

@@ -12,7 +12,7 @@ import {
 } from "../store";
 import { useSelector } from "react-redux";
 import { UsageWidget } from "./UsageWidget/UsageWidget";
-import { METRIC_TYPES, WIDGET_TYPES } from "../constants/usageWidgets";
+import { METRIC_TYPES } from "../constants/usageWidgets";
 
 const AppContainer = styled.div`
     min-height: 100vh;
@@ -45,15 +45,17 @@ const WidgetsContainer = styled.div`
     gap: 1.5rem;
 `;
 
+const locale = "en-US";
+
 function App() {
     const dispatch = useDispatch();
-    const locale = "en-US";
 
+    const accountData = useSelector((state: RootState) => state.accountData);
     const contactsUsageData = useSelector(
-        (state: RootState) => state.usageData?.contacts
+        (state: RootState) => state.usageData.contacts
     );
     const emailSendsUsageData = useSelector(
-        (state: RootState) => state.usageData?.emailSends
+        (state: RootState) => state.usageData.emailSends
     );
     const isLoadingUsageData = useSelector(
         (state: RootState) => state.isLoadingUsageData
@@ -86,24 +88,25 @@ function App() {
                             max={contactsUsageData?.limit}
                             title="Contacts"
                             metricType={METRIC_TYPES.USED}
+                            nextTierLimit={accountData?.nextTier?.contactLimit}
                             percentUsed={contactsUsageData?.percentUsed}
-                            type={WIDGET_TYPES.CONTACTS}
                         />
 
                         <UsageWidget
-                            {...(emailSendsUsageData && {
-                                current:
-                                    emailSendsUsageData.limit -
-                                    emailSendsUsageData.remaining,
-                                max: emailSendsUsageData.limit,
-                                resetDate: emailSendsUsageData.resetDate,
-                            })}
+                            current={
+                                emailSendsUsageData?.limit -
+                                emailSendsUsageData?.remaining
+                            }
                             isLoading={isLoadingUsageData}
                             locale={locale}
+                            max={emailSendsUsageData?.limit}
                             metricType={METRIC_TYPES.REMAINING}
+                            nextTierLimit={
+                                accountData?.nextTier?.emailSendLimit
+                            }
                             percentUsed={emailSendsUsageData?.percentUsed}
+                            resetDate={emailSendsUsageData?.resetDate}
                             title="Email Sends"
-                            type={WIDGET_TYPES.EMAIL_SENDS}
                         />
                     </WidgetsContainer>
                 </MainContent>
