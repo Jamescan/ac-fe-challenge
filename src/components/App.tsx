@@ -59,8 +59,6 @@ function App() {
         (state: RootState) => state.isLoadingUsageData
     );
 
-    // TODO: Percent used should come from API data instead of calculating it in UI.
-
     useEffect(() => {
         (async () => {
             dispatch(setIsAccountDataLoading(true));

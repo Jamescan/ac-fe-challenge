@@ -29,10 +29,10 @@ export const fetchUsageDataSuccess = (usageData: UsageData) => ({
 });
 
 const initialState = {
-    accountData: null,
+    accountData: {},
     isLoadingAccountData: false,
     isLoadingUsageData: false,
-    usageData: null,
+    usageData: {},
 };
 
 const rootReducer = (state = initialState, action: any) => {

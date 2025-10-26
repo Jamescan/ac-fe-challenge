@@ -1,6 +1,10 @@
 import styled from "styled-components";
 import { ThreeDotLoader } from "../ThreeDotLoader/ThreeDotLoader";
-import { METRIC_TYPES } from "../../constants/usageWidgets";
+import {
+    METRIC_TYPES,
+    MetricType,
+    WidgetType,
+} from "../../constants/usageWidgets";
 import { CallToAction } from "../CallToAction/CallToAction";
 
 const StyledUsageWidgetWrapper = styled.div`
@@ -51,11 +55,11 @@ interface UsageWidgetProps {
     isLoading: boolean;
     locale: string;
     max: number;
-    metricType: string; // TODO: Enum
+    metricType: MetricType;
     percentUsed: number;
     resetDate?: string;
     title: string;
-    type: string; // TODO: Enum
+    type: WidgetType;
 }
 
 export const UsageWidget: React.FC<UsageWidgetProps> = ({
@@ -73,6 +77,7 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
     const currentDisplay = formatter.format(current);
     const maxDisplay = formatter.format(max);
 
+    const hasMeterData = Number.isFinite(current) && Number.isFinite(max);
     const shouldShowCallToAction = percentUsed >= 0.8;
 
     return (
@@ -113,12 +118,15 @@ export const UsageWidget: React.FC<UsageWidgetProps> = ({
                             })}`}</span>
                         )}
                     </StyledUsageContainer>
-                    <StyledMeter
-                        high={max * 0.9}
-                        low={max * 0.7}
-                        max={max}
-                        value={current}
-                    />
+                    {hasMeterData && (
+                        <StyledMeter
+                            high={max * 0.9}
+                            low={max * 0.7}
+                            max={max}
+                            value={current}
+                        />
+                    )}
+
                     {shouldShowCallToAction && (
                         <CallToAction
                             locale={locale}

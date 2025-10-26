@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import styled from "styled-components";
-import { WIDGET_TYPES } from "../../constants/usageWidgets";
+import { WIDGET_TYPES, WidgetType } from "../../constants/usageWidgets";
 import { RootState } from "../../store";
 
 const StyledCallToActionWrapper = styled.div`
@@ -22,7 +22,7 @@ const getUsageMessage = (percentUsed: number) => {
 interface CallToActionProps {
     locale: string;
     percentUsed: number;
-    widgetType: string; // TODO: enum
+    widgetType: WidgetType;
 }
 
 export const CallToAction: React.FC<CallToActionProps> = ({
@@ -45,7 +45,7 @@ export const CallToAction: React.FC<CallToActionProps> = ({
 
     return (
         <StyledCallToActionWrapper>
-            <p>{`${usageMessage} ${
+            <p data-testid="cta-message">{`${usageMessage} ${
                 isUpgradeable
                     ? `Upgrade now for a higher limit of ${nextTierLimitDisplay}`
                     : ""
