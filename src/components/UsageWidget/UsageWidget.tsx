@@ -1,0 +1,110 @@
+// @ts-nocheck
+
+import styled from "styled-components";
+import { ThreeDotLoader } from "../ThreeDotLoader/ThreeDotLoader";
+import { METRIC_TYPES } from "../../constants/usageWidgets";
+
+const StyledUsageWidgetWrapper = styled.div`
+    background-color: white;
+    border-radius: 0.25rem;
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+        rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
+    max-width: 75%;
+    padding: 1.25rem;
+`;
+
+const StyledUsageWidgetTitle = styled.span`
+    display: block;
+    font-weight: 600;
+    line-height: 2rem;
+    color: rgb(55, 65, 81);
+    font-size: 1.5rem;
+    margin-block-end: 0.5rem;
+`;
+
+const StyledUsageContainer = styled.span`
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+`;
+
+const StyledUsageData = styled.span`
+    color: rgb(31, 41, 55);
+    display: block;
+    font-weight: 700;
+    font-size: 2.25rem;
+`;
+
+const StyledLimitData = styled.span`
+    color: gray;
+    font-weight: 400;
+    font-size: 1.25rem;
+`;
+
+const StyledMeter = styled.meter`
+    width: 100%;
+`;
+
+export const UsageWidget = ({
+    current,
+    isLoading,
+    locale,
+    max,
+    metricType,
+    resetDate,
+    title,
+}) => {
+    const formatter = new Intl.NumberFormat(locale);
+    const currentDisplay = formatter.format(current);
+    const maxDisplay = formatter.format(max);
+    const resetDateDisplay = new Date(resetDate).toLocaleDateString(locale, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
+
+    return (
+        <StyledUsageWidgetWrapper>
+            <StyledUsageWidgetTitle>{title}</StyledUsageWidgetTitle>
+            {isLoading ? (
+                <ThreeDotLoader />
+            ) : (
+                <>
+                    <StyledUsageContainer>
+                        {(() => {
+                            if (metricType === METRIC_TYPES.USED) {
+                                return (
+                                    <StyledUsageData>{`${currentDisplay} / ${maxDisplay}`}</StyledUsageData>
+                                );
+                            }
+                            if (metricType === METRIC_TYPES.REMAINING) {
+                                const remainingDisplay = formatter.format(
+                                    max - current
+                                );
+                                return (
+                                    <>
+                                        <StyledUsageData>
+                                            {`${remainingDisplay} remaining`}
+                                        </StyledUsageData>
+                                        <StyledLimitData>{`(Limit ${maxDisplay})`}</StyledLimitData>
+                                    </>
+                                );
+                            }
+                        })()}
+                        {resetDate && (
+                            <span>{`Resets on ${resetDateDisplay}`}</span>
+                        )}
+                    </StyledUsageContainer>
+                    <StyledMeter
+                        high={max * 0.9}
+                        low={max * 0.7}
+                        max={max}
+                        value={current}
+                    />
+                </>
+            )}
+        </StyledUsageWidgetWrapper>
+    );
+};
