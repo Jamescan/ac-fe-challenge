@@ -1,30 +1,29 @@
-// @ts-nocheck
-
 import { createStore } from "redux";
+import { AccountData } from "../types/accountData";
+import { UsageData } from "../types/usageData";
 
-// TODO: Implement reducers, actions, and state shape
 export const SET_IS_ACCOUNT_DATA_LOADING = "SET_IS_ACCOUNT_DATA_LOADING";
 export const SET_IS_USAGE_DATA_LOADING = "SET_IS_USAGE_DATA_LOADING";
 
 export const FETCH_ACCOUNT_DATA_SUCCESS = "FETCH_ACCOUNT_DATA_SUCCESS";
 export const FETCH_USAGE_DATA_SUCCESS = "FETCH_USAGE_DATA_SUCCESS";
 
-export const setIsAccountDataLoading = (isLoading) => ({
+export const setIsAccountDataLoading = (isLoading: boolean) => ({
     type: SET_IS_ACCOUNT_DATA_LOADING,
     isLoading,
 });
 
-export const setIsUsageDataLoading = (isLoading) => ({
+export const setIsUsageDataLoading = (isLoading: boolean) => ({
     type: SET_IS_USAGE_DATA_LOADING,
     isLoading,
 });
 
-export const fetchAccountDataSuccess = (accountData) => ({
+export const fetchAccountDataSuccess = (accountData: AccountData) => ({
     type: FETCH_ACCOUNT_DATA_SUCCESS,
     accountData,
 });
 
-export const fetchUsageDataSuccess = (usageData) => ({
+export const fetchUsageDataSuccess = (usageData: UsageData) => ({
     type: FETCH_USAGE_DATA_SUCCESS,
     usageData,
 });
@@ -35,8 +34,6 @@ const initialState = {
     isLoadingUsageData: false,
     usageData: null,
 };
-
-// Empty root reducer - candidates will implement this
 
 const rootReducer = (state = initialState, action: any) => {
     if (action.type === SET_IS_ACCOUNT_DATA_LOADING) {
@@ -68,13 +65,18 @@ const rootReducer = (state = initialState, action: any) => {
     return state;
 };
 
-// Create the Redux store
 export const store = createStore(
     rootReducer,
-    // TODO: only enable devtools in development, not production
-    window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
+    process.env.NODE_ENV === "development" &&
+        window.__REDUX_DEVTOOLS_EXTENSION__
+        ? window.__REDUX_DEVTOOLS_EXTENSION__()
+        : undefined
 );
 
-// Export types for TypeScript
-export type RootState = ReturnType<typeof store.getState>;
+export interface RootState {
+    accountData: AccountData;
+    isLoadingAccountData: boolean;
+    isLoadingUsageData: boolean;
+    usageData: UsageData;
+}
 export type AppDispatch = typeof store.dispatch;

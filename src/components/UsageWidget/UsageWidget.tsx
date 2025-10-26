@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import styled from "styled-components";
 import { ThreeDotLoader } from "../ThreeDotLoader/ThreeDotLoader";
 import { METRIC_TYPES } from "../../constants/usageWidgets";
@@ -48,12 +46,25 @@ const StyledMeter = styled.meter`
     width: 100%;
 `;
 
-export const UsageWidget = ({
+interface UsageWidgetProps {
+    current: number;
+    isLoading: boolean;
+    locale: string;
+    max: number;
+    metricType: string; // TODO: Enum
+    percentUsed: number;
+    resetDate?: string;
+    title: string;
+    type: string; // TODO: Enum
+}
+
+export const UsageWidget: React.FC<UsageWidgetProps> = ({
     current,
     isLoading,
     locale,
     max,
     metricType,
+    percentUsed,
     resetDate,
     title,
     type,
@@ -61,13 +72,7 @@ export const UsageWidget = ({
     const formatter = new Intl.NumberFormat(locale);
     const currentDisplay = formatter.format(current);
     const maxDisplay = formatter.format(max);
-    const resetDateDisplay = new Date(resetDate).toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-    });
 
-    const percentUsed = current / max;
     const shouldShowCallToAction = percentUsed >= 0.8;
 
     return (
@@ -99,7 +104,13 @@ export const UsageWidget = ({
                             }
                         })()}
                         {resetDate && (
-                            <span>{`Resets on ${resetDateDisplay}`}</span>
+                            <span>{`Resets on ${new Date(
+                                resetDate
+                            ).toLocaleDateString(locale, {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                            })}`}</span>
                         )}
                     </StyledUsageContainer>
                     <StyledMeter
@@ -111,7 +122,6 @@ export const UsageWidget = ({
                     {shouldShowCallToAction && (
                         <CallToAction
                             locale={locale}
-                            nextTierLimit={10000000}
                             percentUsed={percentUsed}
                             widgetType={type}
                         />

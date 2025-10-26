@@ -1,7 +1,7 @@
-// @ts-nocheck
 import { useSelector } from "react-redux";
 import styled from "styled-components";
 import { WIDGET_TYPES } from "../../constants/usageWidgets";
+import { RootState } from "../../store";
 
 const StyledCallToActionWrapper = styled.div`
     background-color: rgb(254, 252, 232);
@@ -11,7 +11,7 @@ const StyledCallToActionWrapper = styled.div`
     padding: 0.5rem;
 `;
 
-const getUsageMessage = (percentUsed) => {
+const getUsageMessage = (percentUsed: number) => {
     if (percentUsed >= 0.9) {
         return "You are almost out of capacity!";
     }
@@ -19,8 +19,18 @@ const getUsageMessage = (percentUsed) => {
     return "Looks like your capacity is running low.";
 };
 
-export const CallToAction = ({ locale, percentUsed, widgetType }) => {
-    const accountData = useSelector((state) => state.accountData);
+interface CallToActionProps {
+    locale: string;
+    percentUsed: number;
+    widgetType: string; // TODO: enum
+}
+
+export const CallToAction: React.FC<CallToActionProps> = ({
+    locale,
+    percentUsed,
+    widgetType,
+}) => {
+    const accountData = useSelector((state: RootState) => state.accountData);
     const currentTierName = accountData.planName;
     const isUpgradeable = accountData.upgradeable;
     const nextTierLimit =

@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import React, { useEffect } from "react";
 import styled from "styled-components";
 import { fetchAccountData, fetchUsageData } from "../api/mockApi";
@@ -10,6 +8,7 @@ import {
     store,
     setIsAccountDataLoading,
     fetchAccountDataSuccess,
+    RootState,
 } from "../store";
 import { useSelector } from "react-redux";
 import { UsageWidget } from "./UsageWidget/UsageWidget";
@@ -50,11 +49,15 @@ function App() {
     const dispatch = useDispatch();
     const locale = "en-US";
 
-    const contactsUsageData = useSelector((state) => state.usageData?.contacts);
-    const emailSendsUsageData = useSelector(
-        (state) => state.usageData?.emailSends
+    const contactsUsageData = useSelector(
+        (state: RootState) => state.usageData?.contacts
     );
-    const isLoadingUsageData = useSelector((state) => state.isLoadingUsageData);
+    const emailSendsUsageData = useSelector(
+        (state: RootState) => state.usageData?.emailSends
+    );
+    const isLoadingUsageData = useSelector(
+        (state: RootState) => state.isLoadingUsageData
+    );
 
     // TODO: Percent used should come from API data instead of calculating it in UI.
 
@@ -85,6 +88,7 @@ function App() {
                             max={contactsUsageData?.limit}
                             title="Contacts"
                             metricType={METRIC_TYPES.USED}
+                            percentUsed={contactsUsageData?.percentUsed}
                             type={WIDGET_TYPES.CONTACTS}
                         />
 
@@ -99,6 +103,7 @@ function App() {
                             isLoading={isLoadingUsageData}
                             locale={locale}
                             metricType={METRIC_TYPES.REMAINING}
+                            percentUsed={emailSendsUsageData?.percentUsed}
                             title="Email Sends"
                             type={WIDGET_TYPES.EMAIL_SENDS}
                         />
