@@ -71,6 +71,7 @@ const rootReducer = (state = initialState, action: any) => {
 // Create the Redux store
 export const store = createStore(
     rootReducer,
+    // TODO: only enable devtools in development, not production
     window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
 );
 

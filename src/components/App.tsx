@@ -13,7 +13,7 @@ import {
 } from "../store";
 import { useSelector } from "react-redux";
 import { UsageWidget } from "./UsageWidget/UsageWidget";
-import { METRIC_TYPES } from "../constants/usageWidgets";
+import { METRIC_TYPES, WIDGET_TYPES } from "../constants/usageWidgets";
 
 const AppContainer = styled.div`
     min-height: 100vh;
@@ -56,12 +56,16 @@ function App() {
     );
     const isLoadingUsageData = useSelector((state) => state.isLoadingUsageData);
 
+    // TODO: Percent used should come from API data instead of calculating it in UI.
+
     useEffect(() => {
         (async () => {
             dispatch(setIsAccountDataLoading(true));
             dispatch(setIsUsageDataLoading(true));
-            const accountData = await fetchAccountData(); // TODO: Fetch both in parallel?
-            const usageData = await fetchUsageData();
+            const [accountData, usageData] = await Promise.all([
+                fetchAccountData(),
+                fetchUsageData(),
+            ]);
             dispatch(fetchAccountDataSuccess(accountData));
             dispatch(fetchUsageDataSuccess(usageData));
         })();
@@ -81,6 +85,7 @@ function App() {
                             max={contactsUsageData?.limit}
                             title="Contacts"
                             metricType={METRIC_TYPES.USED}
+                            type={WIDGET_TYPES.CONTACTS}
                         />
 
                         <UsageWidget
@@ -95,6 +100,7 @@ function App() {
                             locale={locale}
                             metricType={METRIC_TYPES.REMAINING}
                             title="Email Sends"
+                            type={WIDGET_TYPES.EMAIL_SENDS}
                         />
                     </WidgetsContainer>
                 </MainContent>

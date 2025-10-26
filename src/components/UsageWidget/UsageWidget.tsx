@@ -3,6 +3,7 @@
 import styled from "styled-components";
 import { ThreeDotLoader } from "../ThreeDotLoader/ThreeDotLoader";
 import { METRIC_TYPES } from "../../constants/usageWidgets";
+import { CallToAction } from "../CallToAction/CallToAction";
 
 const StyledUsageWidgetWrapper = styled.div`
     background-color: white;
@@ -55,6 +56,7 @@ export const UsageWidget = ({
     metricType,
     resetDate,
     title,
+    type,
 }) => {
     const formatter = new Intl.NumberFormat(locale);
     const currentDisplay = formatter.format(current);
@@ -64,6 +66,9 @@ export const UsageWidget = ({
         month: "long",
         day: "numeric",
     });
+
+    const percentUsed = current / max;
+    const shouldShowCallToAction = percentUsed >= 0.8;
 
     return (
         <StyledUsageWidgetWrapper>
@@ -103,6 +108,14 @@ export const UsageWidget = ({
                         max={max}
                         value={current}
                     />
+                    {shouldShowCallToAction && (
+                        <CallToAction
+                            locale={locale}
+                            nextTierLimit={10000000}
+                            percentUsed={percentUsed}
+                            widgetType={type}
+                        />
+                    )}
                 </>
             )}
         </StyledUsageWidgetWrapper>
