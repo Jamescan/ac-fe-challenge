@@ -4,9 +4,9 @@ import { WIDGET_TYPES, WidgetType } from "../../constants/usageWidgets";
 import { RootState } from "../../store";
 
 const StyledCallToActionWrapper = styled.div`
-    background-color: rgb(254, 252, 232);
+    background-color: #fefce8;
     border-radius: 0.25rem;
-    border-inline-start: 0.25rem solid rgb(234, 179, 8);
+    border-inline-start: 0.25rem solid #eab308;
     margin-block-start: 0.5rem;
     padding: 0.5rem;
 `;
@@ -25,6 +25,7 @@ interface CallToActionProps {
     widgetType: WidgetType;
 }
 
+// TODO: This component isn't very reusable, it depends on widgetType. Should just accept a nextTierLimit prop.
 export const CallToAction: React.FC<CallToActionProps> = ({
     locale,
     percentUsed,

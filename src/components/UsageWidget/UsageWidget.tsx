@@ -8,21 +8,21 @@ import {
 import { CallToAction } from "../CallToAction/CallToAction";
 
 const StyledUsageWidgetWrapper = styled.div`
-    background-color: white;
+    background-color: #ffffff;
     border-radius: 0.25rem;
     box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
         rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
         rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
-    max-width: 75%;
+    max-inline-size: 75%;
     padding: 1.25rem;
 `;
 
 const StyledUsageWidgetTitle = styled.span`
+    color: #374151;
     display: block;
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 2rem;
-    color: rgb(55, 65, 81);
-    font-size: 1.5rem;
     margin-block-end: 0.5rem;
 `;
 
@@ -30,24 +30,23 @@ const StyledUsageContainer = styled.span`
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    width: 100%;
 `;
 
 const StyledUsageData = styled.span`
-    color: rgb(31, 41, 55);
+    color: #1f2937;
     display: block;
     font-weight: 700;
     font-size: 2.25rem;
 `;
 
 const StyledLimitData = styled.span`
-    color: gray;
+    color: #808080;
     font-weight: 400;
     font-size: 1.25rem;
 `;
 
 const StyledMeter = styled.meter`
-    width: 100%;
+    inline-size: 100%;
 `;
 
 interface UsageWidgetProps {

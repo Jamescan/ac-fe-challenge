@@ -10,13 +10,13 @@ const pulse = keyframes`
 `;
 
 const StyledDot = styled.div`
-    width: 12px;
-    height: 12px;
-    margin: 0 6px;
-    background-color: lightblue;
-    border-radius: 50%;
-    opacity: 0.2;
     animation: ${pulse} 1s infinite ease-in-out both;
+    background-color: #add8e6;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    margin-inline: 0.375rem;
+    inline-size: 0.75rem;
+    opacity: 0.2;
 `;
 
 const StyledLoaderContainer = styled.div`
